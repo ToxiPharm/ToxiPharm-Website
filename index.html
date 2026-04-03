@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToxiPharm LLC | Clinical Toxicology & Regulatory Consulting</title>
+<meta name="description" content="ToxiPharm LLC provides specialized consulting in drug test interpretation, addiction treatment, drug court programs, and toxicology education — grounded in clinical science and regulatory standards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0e1520;
+    --surface-2: #131d2e;
+    --border: rgba(99, 178, 255, 0.12);
+    --border-hover: rgba(99, 178, 255, 0.35);
+    --accent: #4da6ff;
+    --accent-2: #00e5c0;
+    --accent-3: #7b61ff;
+    --text-primary: #edf2ff;
+    --text-secondary: #8ba3c4;
+    --text-muted: #4a6480;
+    --tag-bg: rgba(77, 166, 255, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(77, 166, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77, 166, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(8, 12, 20, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    text-decoration: none;
+  }
+
+  .nav-logo-primary {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-logo-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-left: 8px;
+    padding: 2px 6px;
+    border: 1px solid rgba(77, 166, 255, 0.3);
+    border-radius: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-links a.active { color: var(--accent); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid rgba(77, 166, 255, 0.4);
+    color: var(--accent) !important;
+    padding: 7px 18px;
+    border-radius: 6px;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s, border-color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: rgba(77, 166, 255, 0.1) !important;
+    border-color: var(--accent) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: 112px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    max-width: 820px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 32px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover { background: #7dc1ff; transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+  .hero-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border) 0%, transparent 70%);
+    margin-top: 72px;
+  }
+
+  /* ── WHO I WORK WITH ── */
+  .clients-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 72px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    padding-top: 64px;
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .client-card {
+    background: var(--surface);
+    padding: 32px 32px;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .client-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .client-card:hover { background: var(--surface-2); }
+  .client-card:hover::after { opacity: 1; }
+
+  .client-icon {
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .client-type {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .client-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── SERVICES OVERVIEW ── */
+  .services-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 72px;
+  }
+
+  .services-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+
+  .services-header .section-label { margin-bottom: 0; padding-top: 0; }
+
+  .section-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .section-link:hover { opacity: 0.7; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--surface);
+    padding: 40px 44px;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover { background: var(--surface-2); }
+  .service-card:hover::after { opacity: 1; }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+  }
+
+  .icon-blue   { background: rgba(77, 166, 255, 0.1); }
+  .icon-teal   { background: rgba(0, 229, 192, 0.1); }
+  .icon-purple { background: rgba(123, 97, 255, 0.1); }
+  .icon-amber  { background: rgba(255, 185, 70, 0.1); }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    transition: gap 0.2s;
+  }
+
+  .service-card:hover .card-link { gap: 14px; }
+
+  /* ── STATS STRIP ── */
+  .stats-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 72px;
+  }
+
+  .stats-bar {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .stats-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  }
+
+  .stat-item {
+    padding: 36px 32px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ── FOUNDER SNAPSHOT ── */
+  .founder-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 72px;
+  }
+
+  .founder-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 56px 64px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 56px;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .founder-card::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(0, 229, 192, 0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .founder-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  }
+
+  .founder-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(77, 166, 255, 0.15), rgba(0, 229, 192, 0.1));
+    border: 1px solid rgba(77, 166, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    flex-shrink: 0;
+  }
+
+  .founder-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 12px;
+  }
+
+  .founder-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .founder-title {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+
+  .founder-bio {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 680px;
+    margin-bottom: 28px;
+  }
+
+  .founder-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border: 1px solid rgba(77, 166, 255, 0.15);
+  }
+
+  .tag-teal   { background: rgba(0, 229, 192, 0.07);  color: var(--accent-2); border-color: rgba(0, 229, 192, 0.2); }
+  .tag-purple { background: rgba(123, 97, 255, 0.07); color: #a992ff;         border-color: rgba(123, 97, 255, 0.2); }
+  .tag-amber  { background: rgba(255, 185, 70, 0.07); color: #ffb946;         border-color: rgba(255, 185, 70, 0.2); }
+
+  .founder-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .founder-link:hover { gap: 14px; }
+
+  /* ── CTA ── */
+  .cta-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 120px;
+  }
+
+  .cta-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 72px 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(77, 166, 255, 0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 16px;
+  }
+
+  .cta-card h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  .cta-card h2 em { font-style: italic; color: var(--accent); }
+
+  .cta-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 480px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 210px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left { font-size: 0.8rem; color: var(--text-muted); }
+  .footer-left span { color: var(--text-secondary); }
+  .footer-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.5s ease both; }
+  .hero h1      { animation: fadeUp 0.5s ease 0.1s both; }
+  .hero-sub     { animation: fadeUp 0.5s ease 0.2s both; }
+  .hero-actions { animation: fadeUp 0.5s ease 0.3s both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .stats-bar { grid-template-columns: repeat(3, 1fr); }
+    .stat-item:nth-child(3) { border-right: none; }
+    .stat-item:nth-child(4) { border-top: 1px solid var(--border); }
+    .stat-item:nth-child(5) { border-top: 1px solid var(--border); border-right: none; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, .clients-section, .services-section, .stats-section, .founder-section, .cta-section { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 72px; }
+    .clients-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .founder-card { grid-template-columns: 1fr; gap: 28px; padding: 40px 32px; }
+    .cta-card { grid-template-columns: 1fr; padding: 48px 36px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .clients-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <span class="nav-logo-primary">ToxiPharm</span>
+    <span class="nav-logo-tag">LLC</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="mailto:contact@toxipharm.com" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Clinical Toxicology · Regulatory Consulting</div>
+  <h1>Where <em>toxicology science</em> meets real-world practice.</h1>
+  <p class="hero-sub">ToxiPharm LLC provides expert consulting in drug test interpretation, addiction treatment, drug court programs, and toxicology education — delivered by a PharmD and clinical toxicologist with over 12 years of frontline experience.</p>
+  <div class="hero-actions">
+    <a href="mailto:contact@toxipharm.com" class="btn-primary">✉ Work With Me</a>
+    <a href="services.html" class="btn-secondary">Explore Services →</a>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- WHO I WORK WITH -->
+<section class="clients-section">
+  <div class="section-label">// Who I Work With</div>
+  <div class="clients-grid">
+
+    <div class="client-card">
+      <span class="client-icon">🏥</span>
+      <div class="client-type">Clinicians & Prescribers</div>
+      <p class="client-desc">Physicians, NPs, and PAs navigating complex drug test results, patient adherence questions, or medication interaction concerns.</p>
+    </div>
+
+    <div class="client-card">
+      <span class="client-icon">⚕️</span>
+      <div class="client-type">Treatment Programs</div>
+      <p class="client-desc">Opioid treatment programs, MAT clinics, and addiction recovery facilities seeking clinical protocol development and compliance support.</p>
+    </div>
+
+    <div class="client-card">
+      <span class="client-icon">⚖️</span>
+      <div class="client-type">Drug Courts & Supervision</div>
+      <p class="client-desc">Problem-solving courts, probation, and parole programs requiring defensible drug testing protocols and expert result interpretation.</p>
+    </div>
+
+    <div class="client-card">
+      <span class="client-icon">📋</span>
+      <div class="client-type">Legal & Regulatory Bodies</div>
+      <p class="client-desc">Attorneys, regulatory agencies, and compliance officers who need rigorous, science-based toxicology analysis for legal proceedings.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES OVERVIEW -->
+<section class="services-section">
+  <div class="services-header">
+    <div class="section-label">// Services</div>
+    <a href="services.html" class="section-link">View all services →</a>
+  </div>
+
+  <div class="services-grid">
+
+    <a href="services.html" class="service-card">
+      <div class="card-icon icon-blue">🔬</div>
+      <div class="card-title">Drug Test Interpretation</div>
+      <p class="card-desc">Clinically grounded interpretation of urine and oral fluid results — from immunoassay screening through confirmatory LC-MS/MS, specimen validity, and detection windows.</p>
+      <span class="card-link">Learn more →</span>
+    </a>
+
+    <a href="services.html" class="service-card">
+      <div class="card-icon icon-teal">⚕️</div>
+      <div class="card-title">MAT & Addiction Treatment Consulting</div>
+      <p class="card-desc">Evidence-based consulting for medication-assisted treatment programs — supporting protocol development, regulatory compliance, and drug testing program design.</p>
+      <span class="card-link" style="color: var(--accent-2);">Learn more →</span>
+    </a>
+
+    <a href="services.html" class="service-card">
+      <div class="card-icon icon-purple">⚖️</div>
+      <div class="card-title">Drug Court & Supervision Programs</div>
+      <p class="card-desc">Specialized support for problem-solving courts and supervision programs, including testing protocol design, result interpretation training, and NADCP-aligned policy consultation.</p>
+      <span class="card-link" style="color: #a992ff;">Learn more →</span>
+    </a>
+
+    <a href="services.html" class="service-card">
+      <div class="card-icon icon-amber">📚</div>
+      <div class="card-title">Toxicology Education</div>
+      <p class="card-desc">Digital and live education resources for clinicians, lab professionals, and legal practitioners — delivered through Tox In Focus, Tox Pearls, and Tox Talks.</p>
+      <span class="card-link" style="color: #ffb946;">Explore resources →</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-section">
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">12+</div>
+      <div class="stat-label">Years Clinical Toxicology</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Peer-Reviewed Journals<br>(JAMA Psychiatry · DAD)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2</div>
+      <div class="stat-label">State Pharmacy Licenses<br>(Virginia · Florida)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Service Areas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">UF</div>
+      <div class="stat-label">Clinical Asst. Professor<br>College of Pharmacy</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER SNAPSHOT -->
+<section class="founder-section">
+  <div class="section-label">// About the Founder</div>
+  <div class="founder-card">
+    <div class="founder-avatar">⚗️</div>
+    <div>
+      <div class="founder-eyebrow">Founder & Principal Consultant</div>
+      <div class="founder-name">William L. Bundy Jr.</div>
+      <div class="founder-title">PharmD · M.S. Clinical Toxicology (Expected 2026) · Regulatory Consultant</div>
+      <p class="founder-bio">William is a pharmacist and clinical toxicologist with deep expertise in drug test interpretation, medication-assisted treatment, pharmacogenetics, and substance use disorder pharmacotherapy. He brings over 12 years of frontline clinical experience — at Millennium Health, Roanoke Comprehensive Treatment Center, and in academic settings as a Clinical Assistant Professor at the University of Florida College of Pharmacy — to every consulting engagement.</p>
+      <div class="founder-tags">
+        <span class="tag">PharmD · Magna Cum Laude</span>
+        <span class="tag-teal tag">SOFT Member</span>
+        <span class="tag-purple tag">MAT / MOUD</span>
+        <span class="tag-amber tag">Pharmacogenetics</span>
+        <span class="tag">ASHP Member</span>
+        <span class="tag">USAF Veteran</span>
+      </div>
+      <a href="about.html" class="founder-link">Full profile & CV →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-card">
+    <div>
+      <div class="cta-eyebrow">// Ready to work together?</div>
+      <h2>Let's discuss your <em>specific</em> challenge.</h2>
+      <p>Whether you're interpreting a complex drug test result, building a treatment protocol, or preparing for a legal proceeding — ToxiPharm brings the clinical and regulatory depth your situation requires.</p>
+    </div>
+    <div class="cta-buttons">
+      <a href="mailto:contact@toxipharm.com" class="btn-primary">✉ Send a Message</a>
+      <a href="services.html" class="btn-secondary">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 <span>ToxiPharm LLC</span>. All rights reserved.</div>
+  <div class="footer-right">Clinical Toxicology · Regulatory Consulting</div>
+</footer>
+
+</body>
+</html>
